@@ -1,0 +1,6 @@
+name: "SDSD"
+description: "Sanity-Driven Software Development: a defensive engineering manifesto for when the requirements will not sit still."
+group: ideas
+order: 1
+repo: https://github.com/ngwes/sdsd
+docs: https://ngwes.github.io/sdsd/

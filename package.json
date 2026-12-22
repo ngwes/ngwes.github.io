@@ -1,0 +1,16 @@
+{
+  "name": "ngwes.github.io",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/recursive": "^5.3.1",
+    "astro": "^7.5.3"
+  }
+}

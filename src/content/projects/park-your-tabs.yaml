@@ -1,0 +1,6 @@
+name: "Park Your Tabs"
+description: "A Herdr plugin for Windows. Archive a tab with its agent sessions, close it, and pick up later where you left off."
+group: agents
+order: 2
+language: "JavaScript"
+repo: https://github.com/ngwes/herdr-park-your-tabs

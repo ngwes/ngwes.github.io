@@ -1,0 +1,53 @@
+---
+const themes = [
+  { id: 'system', label: 'Ok, system default, but maybe, ricotta' },
+  { id: 'ricotta', label: 'Ricotta' },
+  { id: 'blu-notte', label: 'Ok, cool, but you should have a try to ricotta' },
+];
+---
+
+<details class="theme">
+  <summary>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+    </svg>
+    Theme
+  </summary>
+  <fieldset aria-label="Theme">
+    {
+      themes.map(({ id, label }) => (
+        <label>
+          <input type="radio" name="theme" value={id} checked={id === 'system'} />
+          {label}
+        </label>
+      ))
+    }
+  </fieldset>
+</details>
+
+<script>
+  const root = document.documentElement;
+  const menu = document.querySelector<HTMLDetailsElement>('.theme')!;
+
+  for (const input of menu.querySelectorAll('input')) {
+    input.checked = input.value === (root.dataset.theme ?? 'system');
+    input.addEventListener('change', () => {
+      if (input.value === 'system') delete root.dataset.theme;
+      else root.dataset.theme = input.value;
+      try {
+        if (input.value === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', input.value);
+      } catch {}
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>

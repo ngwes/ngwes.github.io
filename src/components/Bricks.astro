@@ -1,0 +1,73 @@
+---
+// The hero picture: a stack of bricks drawn in isometric projection, with one about to click into place.
+type Brick = { x: number; y: number; z: number; w: number; d: number };
+
+const U = 46; // one stud, in SVG units
+const H = 50; // height of a brick
+const px = (x: number, y: number) => (x - y) * U * 0.866;
+const py = (x: number, y: number, z: number) => (x + y) * U * 0.5 - z * H;
+const pt = (x: number, y: number, z: number) => `${px(x, y).toFixed(1)},${py(x, y, z).toFixed(1)}`;
+
+const stack: Brick[] = [
+  { x: 0, y: 0, z: 0, w: 6, d: 2 },
+  { x: 0, y: 2, z: 0, w: 2, d: 4 },
+  { x: 2, y: 2, z: 0, w: 4, d: 4 },
+  { x: 0, y: 0, z: 1, w: 2, d: 4 },
+  { x: 2, y: 0, z: 1, w: 4, d: 2 },
+  { x: 2, y: 2, z: 1, w: 2, d: 2 },
+  { x: 0, y: 0, z: 2, w: 4, d: 2 },
+  { x: 0, y: 2, z: 2, w: 2, d: 2 },
+  { x: 0, y: 0, z: 3, w: 2, d: 2 },
+];
+const last: Brick = { x: 0, y: 0, z: 4, w: 2, d: 2 };
+
+const draw = ({ x, y, z, w, d }: Brick) => ({
+  left: [pt(x, y + d, z), pt(x + w, y + d, z), pt(x + w, y + d, z + 1), pt(x, y + d, z + 1)].join(' '),
+  right: [pt(x + w, y, z), pt(x + w, y + d, z), pt(x + w, y + d, z + 1), pt(x + w, y, z + 1)].join(' '),
+  top: [pt(x, y, z + 1), pt(x + w, y, z + 1), pt(x + w, y + d, z + 1), pt(x, y + d, z + 1)].join(' '),
+  studs: Array.from({ length: w * d }, (_, i) => {
+    const sx = x + (i % w) + 0.5;
+    const sy = y + Math.floor(i / w) + 0.5;
+    return { cx: px(sx, sy), cy: py(sx, sy, z + 1), order: sx + sy };
+  }).sort((a, b) => a.order - b.order),
+});
+const bricks = [...stack.map((b) => ({ ...draw(b), last: false })), { ...draw(last), last: true }];
+---
+
+<svg class="bricks" viewBox="0 0 640 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16" /></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" />
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 -0.28" />
+    </filter>
+    <linearGradient id="fade"><stop class="ground" offset="0" /><stop class="ground" offset="0.42" stop-opacity="0" /></linearGradient>
+  </defs>
+  <g filter="url(#soft)">
+    <rect x="-40" y="-40" width="720" height="840" fill="#0a5c54" />
+    <path d="M120-40C70 240 210 480 150 800H800V-40Z" fill="#00a58e" />
+    <path d="M235-40C180 240 330 480 262 800H800V-40Z" fill="#1546ff" />
+    <path d="M365-40C310 240 450 480 392 800H800V-40Z" fill="#ffd23e" />
+    <path d="M455-40C400 240 540 480 482 800H800V-40Z" fill="#ff7a2f" />
+    <path d="M560-40C505 240 640 480 590 800H800V-40Z" fill="#e8213b" />
+  </g>
+  <rect width="640" height="760" filter="url(#grain)" opacity="0.5" />
+  <rect width="640" height="760" fill="url(#fade)" />
+  <g transform="translate(340 410)">
+    {
+      bricks.map((b) => (
+        <g class:list={['brick', { last: b.last }]}>
+          <polygon class="l" points={b.left} />
+          <polygon class="r" points={b.right} />
+          <polygon class="t" points={b.top} />
+          {b.studs.map((s) => (
+            <>
+              <path class="r" d={`M${s.cx - 14} ${s.cy - 10}v10a14 8 0 0 0 28 0v-10z`} />
+              <ellipse class="t" cx={s.cx} cy={s.cy - 10} rx="14" ry="8" />
+            </>
+          ))}
+        </g>
+      ))
+    }
+  </g>
+</svg>

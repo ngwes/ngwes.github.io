@@ -1,0 +1,11 @@
+name: "mini-fp"
+description: "Option, Either, Try and friends for TypeScript. Handle absence and errors without null checks, with zero dependencies."
+group: functional
+order: 1
+language: "TypeScript"
+repo: https://github.com/ngwes/mini-fp
+docs: https://ngwes.github.io/mini-fp/
+links:
+  - label: Agent skills
+    url: https://github.com/ngwes/mini-fp-skills
+install: "npm i @ngwes/mini-fp"

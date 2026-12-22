@@ -1,0 +1,10 @@
+name: "groucho-fp"
+description: "Typed pipelines built on mini-fp. When a step fails, a hook decides whether to recover or stop."
+group: functional
+order: 2
+language: "TypeScript"
+repo: https://github.com/ngwes/groucho-fp
+docs: https://ngwes.github.io/groucho-fp/
+links:
+  - label: Agent skills
+    url: https://github.com/ngwes/groucho-fp-skills

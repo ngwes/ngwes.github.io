@@ -1,0 +1,7 @@
+name: "yaxp"
+description: "Yet another XBRL parser. Reads xBRL-JSON financial reports and maps them onto your own types, driven by one JSON file."
+group: dotnet
+order: 2
+language: "C#"
+repo: https://github.com/ngwes/yaxp
+docs: https://ngwes.github.io/yaxp/

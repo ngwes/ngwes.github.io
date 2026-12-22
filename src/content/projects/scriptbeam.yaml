@@ -1,0 +1,8 @@
+name: "ScriptBeam"
+description: "Run C# scripts against typed objects and change your rules without a redeploy. Compiled code unloads when it is done."
+group: dotnet
+order: 1
+language: "C#"
+repo: https://github.com/ngwes/ScriptBeam
+docs: https://ngwes.github.io/ScriptBeam/
+install: "dotnet add package ScriptBeam"

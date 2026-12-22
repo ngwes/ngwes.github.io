@@ -1,0 +1,8 @@
+name: "skill-be"
+description: "Does your Agent Skill actually help? Benchmark it with and without, and gate the release on the answer."
+group: agents
+order: 1
+language: "TypeScript"
+repo: https://github.com/ngwes/skill-be
+docs: https://ngwes.github.io/skill-be/
+install: "npm i -D @ngwes/skill-be"

@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import ThemePicker from '../components/ThemePicker.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:alt" content="I used to build with Lego. Now I build systems." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Runs before the first paint, so a saved theme never flashes.
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'ricotta' || saved === 'blu-notte') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <header>
+        <a class="home" href="/">Nadir</a>
+        <nav aria-label="Main">
+          <a href="/#projects">Projects</a>
+          <a href="/#about">About</a>
+        </nav>
+        <ThemePicker />
+        <a class="button small" href="https://github.com/ngwes">GitHub</a>
+      </header>
+      <main id="main"><slot /></main>
+    </div>
+  </body>
+</html>
