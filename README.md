@@ -6,5 +6,3 @@ My personal site: <https://ngwes.github.io>. Built with [Astro](https://astro.bu
 npm install
 npm run dev
 ```
-
-Each project on the page is one YAML file in `src/content/projects`. To add a project, add a file. Projects with an `install` command are the featured ones.
