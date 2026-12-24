@@ -1,7 +1,38 @@
-name: "yaxp"
-description: "Yet another XBRL parser. Reads xBRL-JSON financial reports and maps them onto your own types, driven by one JSON file."
-group: dotnet
-order: 2
-language: "C#"
+name: yaxp
+description: Reads xBRL-JSON financial reports and maps the values into containers you define.
+order: 3
+kind: C#
 repo: https://github.com/ngwes/yaxp
 docs: https://ngwes.github.io/yaxp/
+study:
+  problem: >-
+    Reporting taxonomies come out in new versions, and code that reads them directly has to change
+    each time.
+  decision: >-
+    Only extraction knows the version. A profile gives each fact an alias, such as revenue, and the
+    mapping uses the aliases. To support a new taxonomy you add a profile and leave the mapping alone.
+  cost: >-
+    Input has to be xBRL-JSON, so XML and iXBRL reports need converting first. It is also strict: if
+    two facts match with different values, extraction fails instead of picking one.
+  samples:
+    - label: config.json, shortened
+      lang: json
+      mark: [6, 7, 13, 14]
+      code: |
+        {
+          "profiles": [
+            {
+              "id": "example-2025",
+              "extract": {
+                "revenue": { "concept": "t:Revenue", "type": "number" },
+                "costs": { "concept": "t:Costs", "type": "number" }
+              }
+            }
+          ],
+          "mapping": {
+            "IncomeStatement": {
+              "margin": "revenue - costs",
+              "marginPercent": "(revenue - costs) / revenue * 100"
+            }
+          }
+        }

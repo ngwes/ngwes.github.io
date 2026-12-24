@@ -8,9 +8,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/recursive": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "astro": "^7.5.3"
   }
 }

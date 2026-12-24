@@ -1,8 +1,35 @@
-name: "ScriptBeam"
-description: "Run C# scripts against typed objects and change your rules without a redeploy. Compiled code unloads when it is done."
-group: dotnet
+name: ScriptBeam
+description: Runs C# scripts inside a .NET application and returns a typed result.
 order: 1
-language: "C#"
+kind: C#
 repo: https://github.com/ngwes/ScriptBeam
 docs: https://ngwes.github.io/ScriptBeam/
-install: "dotnet add package ScriptBeam"
+study:
+  problem: >-
+    Discount rules and validations often have to change without a redeploy. Storing them as C#
+    scripts solves that, but compiled C# stays in memory until something unloads it.
+  decision: >-
+    Every call loads the compiled script into its own load context and unloads it when the script
+    ends. The engine keeps nothing between calls, so memory stays bounded however many scripts run.
+  cost: >-
+    The script is loaded again each time. Measured on one machine, a cached call takes about 6.4 ms
+    and a call that has to compile takes about 66 ms.
+  samples:
+    - label: rules/discount.csx
+      lang: csharp
+      code: |
+        Order.Total > 1000m ? Order.Total * 0.10m : 0m
+    - label: The application
+      lang: csharp
+      mark: [8, 9, 10]
+      code: |
+        var engine = new ScriptEngine(new ScriptEngineOptions
+        {
+            Cache = cache, // any IDistributedCache
+        });
+
+        string script = await File.ReadAllTextAsync("rules/discount.csx");
+
+        // Loaded for this call, unloaded when the script ends.
+        decimal discount = await engine.RunAsync<DiscountContext, decimal>(
+            script, context, cacheKey: "discount:v1");

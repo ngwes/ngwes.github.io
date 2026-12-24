@@ -1,6 +1,5 @@
-name: "Workflow.Engine"
-description: "Compiles C# steps at runtime and runs them as a functional pipeline. Edit a file to change the workflow."
-group: dotnet
-order: 3
-language: "C#"
+name: Workflow.Engine
+description: Compiles C# workflow steps at runtime and runs them in the order set by a JSON file. Errors come back as values.
+order: 6
+kind: C#
 repo: https://github.com/ngwes/workflow-engine

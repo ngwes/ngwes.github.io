@@ -1,8 +1,24 @@
-name: "skill-be"
-description: "Does your Agent Skill actually help? Benchmark it with and without, and gate the release on the answer."
-group: agents
-order: 1
-language: "TypeScript"
+name: skill-be
+description: Tests whether an Agent Skill makes a coding model write better code.
+order: 2
+kind: TypeScript
 repo: https://github.com/ngwes/skill-be
 docs: https://ngwes.github.io/skill-be/
-install: "npm i -D @ngwes/skill-be"
+study:
+  problem: >-
+    A skill is documentation written for a model. It can read well and change nothing, or pull the
+    model away from code it used to get right, and you can't tell which by reading it.
+  decision: >-
+    Give the model every task twice, with and without the skill, and grade both answers against the
+    same criteria. If a critical scenario scores lower with the skill, the release is blocked.
+  cost: >-
+    A run makes many model calls, so I run it locally and commit the verdict. CI checks that record
+    without calling a model, which means it trusts the last run instead of repeating it.
+  scores:
+    label: Report for the example skill in the docs, which teaches a money library
+    rows:
+      - { criterion: Converts each price into a Money value, without: 0, with: 100 }
+      - { criterion: Computes totals and VAT with the library, without: 0, with: 100 }
+      - { criterion: Formats the result with the library, without: 0, with: 50 }
+      - { criterion: Splits an amount without losing a cent, without: 50, with: 100 }
+      - { criterion: Reports mixed currencies as an error, without: 100, with: 100 }

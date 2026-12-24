@@ -1,7 +1,6 @@
-name: "FL@W"
-description: "Federated learning at work. Train one model across the PCs you already have, while the raw data stays where it is."
-group: ideas
-order: 2
-language: "Python"
+name: FL@W
+description: Federated learning for a few lab PCs. Each machine trains on its own data, and the raw data never leaves it.
+order: 7
+kind: Python
 repo: https://github.com/ngwes/FLOW
 docs: https://ngwes.github.io/FLOW/

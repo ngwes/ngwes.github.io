@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  rows: { criterion: string; without: number; with: number }[];
+}
+const { label, rows } = Astro.props;
+---
+
+<figure class="sample">
+  <figcaption>{label}</figcaption>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Criterion</th>
+        <th scope="col">Without</th>
+        <th scope="col">With skill</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.criterion}</th>
+            <td>{row.without}%</td>
+            <td><span class:list={{ marked: row.with > row.without }}>{row.with}%</span></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</figure>

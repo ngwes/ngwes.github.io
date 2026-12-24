@@ -1,10 +1,39 @@
-name: "groucho-fp"
-description: "Typed pipelines built on mini-fp. When a step fails, a hook decides whether to recover or stop."
-group: functional
-order: 2
-language: "TypeScript"
+name: groucho-fp
+description: Runs a list of typed steps over a shared context, in TypeScript.
+order: 4
+kind: TypeScript
 repo: https://github.com/ngwes/groucho-fp
 docs: https://ngwes.github.io/groucho-fp/
 links:
   - label: Agent skills
     url: https://github.com/ngwes/groucho-fp-skills
+study:
+  problem: >-
+    In a long pipeline, one step can overwrite a value that an earlier step wrote, and nothing
+    reports it.
+  decision: >-
+    Steps get a frozen context and return a new one. When a step fails, throws or changes a value
+    that was already there, a hook decides whether the pipeline recovers or stops.
+  cost: >-
+    The hooks for exceptions and conflicts are required, so there is more to write before the first
+    run. The context also has to be a plain object, because the copy drops class prototypes.
+  samples:
+    - label: A pipeline with one step
+      lang: ts
+      mark: [4, 5, 6, 7, 8]
+      code: |
+        const shout: Step<Err, Ctx> = (ctx) =>
+          right({ ...ctx, shout: ctx.input.toUpperCase() });
+
+        const options: PipelineOptions<Err, Ctx> = {
+          onException: (e) => left({ message: `crashed: ${String(e)}` }),
+          onConflictingKeys: (keys) =>
+            left({ message: `conflict on ${keys.join(", ")}` }),
+        };
+
+        const message = await Pipeline({ input: "hello" }, [shout], options)
+          .map((ctx) => ctx.shout)
+          .match(
+            (shouted) => `got ${shouted}`,
+            (error) => `failed: ${error.message}`,
+          );

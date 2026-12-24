@@ -1,0 +1,23 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  label: string;
+  lang: string;
+  code: string;
+  mark?: number[];
+}
+const { label, lang, code, mark = [] } = Astro.props;
+
+const markLines = {
+  name: 'mark-lines',
+  line(node: any, line: number) {
+    if (mark.includes(line)) this.addClassToHast(node, 'marked');
+  },
+} as any;
+---
+
+<figure class="sample">
+  <figcaption>{label}</figcaption>
+  <Code code={code.trimEnd()} lang={lang as any} theme="css-variables" transformers={[markLines]} />
+</figure>
