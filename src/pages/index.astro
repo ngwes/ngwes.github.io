@@ -1,120 +1,89 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Sample from '../components/Sample.astro';
-import Scores from '../components/Scores.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const selected = projects.filter(({ data }) => data.study);
-const others = projects.filter(({ data }) => !data.study);
+const areas = [
+  {
+    id: 'dotnet',
+    title: '.NET libraries',
+    text: 'For applications whose rules or data formats keep changing.',
+  },
+  {
+    id: 'functional',
+    title: 'Functional TypeScript',
+    text: 'Errors are values, so a function that can fail says so in its type.',
+  },
+  {
+    id: 'agents',
+    title: 'Tools for AI agents',
+    text: 'For testing and organising the work you do with coding agents.',
+  },
+];
 ---
 
 <Base
   title="Nadir Gherbi, senior software developer"
-  description="Senior software developer in Bologna, Italy. Open source libraries and developer tools in C# and TypeScript, with the reasoning behind each design."
+  description="Senior software developer in Bologna, Italy. Open source libraries and tools for other developers, mostly in C# and TypeScript."
 >
-  <section class="field hero">
+  <section class="field hero home-hero">
     <div class="wrap">
-      <h1>I build developer tools, and I write down why they work the way they do.</h1>
-      <div class="intro">
-        <div>
-          <p class="lead">
-            I'm a senior software developer in Bologna, Italy. My open source work is mostly C# and
-            TypeScript: libraries for other developers, and tools for working with AI agents.
-          </p>
-          <p class="actions">
-            <a class="button" href="#work">See the work</a>
-            <a class="button plain" href="https://www.linkedin.com/in/nadir-gherbi">LinkedIn</a>
-            <a class="button plain" href="https://github.com/ngwes">GitHub</a>
-          </p>
-        </div>
-        <ul class="index" aria-label="Selected work">
-          {
-            selected.map(({ id, data }) => (
-              <li>
-                <a href={`#${id}`}>
-                  <strong>{data.name}</strong>
-                  <span>{data.description}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <h1>I build libraries and tools for other developers.</h1>
+      <p class="lead">
+        I'm a senior software developer in Bologna, Italy. My open source work is mostly C# and
+        TypeScript, and the part I care about most is system design.
+      </p>
+      <p class="actions">
+        <a class="button" href="/projects/">See the projects</a>
+        <a class="button plain" href="https://www.linkedin.com/in/nadir-gherbi">LinkedIn</a>
+        <a class="button plain" href="https://github.com/ngwes">GitHub</a>
+      </p>
     </div>
   </section>
 
-  <section class="wrap work" id="work">
-    <div class="opening">
-      <h2>Selected work</h2>
-      <p>Four projects, with the decision that shaped each one and what it costs. The highlighted parts are where the decision shows.</p>
-    </div>
+  <section class="wrap areas">
+    <h2>What I work on</h2>
     {
-      selected.map(({ id, data }) => (
-        <article id={id}>
-          <div class="study">
-            <h3>{data.name}</h3>
-            <p class="what">{data.description}</p>
-            <dl>
-              <dt>Problem</dt>
-              <dd>{data.study!.problem}</dd>
-              <dt><span class="marked">Decision</span></dt>
-              <dd>{data.study!.decision}</dd>
-              <dt>Cost</dt>
-              <dd>{data.study!.cost}</dd>
-            </dl>
-            <p class="links">
-              {data.docs && <a href={data.docs}>Documentation</a>}
-              <a href={data.repo}>Source</a>
-              {data.links.map((link) => <a href={link.url}>{link.label}</a>)}
-            </p>
+      areas.map((area) => (
+        <div class="area">
+          <div>
+            <h3>{area.title}</h3>
+            <p>{area.text}</p>
           </div>
-          <div class="evidence">
-            {data.study!.samples.map((sample) => <Sample {...sample} />)}
-            {data.study!.scores && <Scores {...data.study!.scores} />}
-          </div>
-        </article>
+          <ul>
+            {projects
+              .filter(({ data }) => data.area === area.id)
+              .map(({ id, data }) => (
+                <li>
+                  <a href={data.study ? `/projects/#${id}` : (data.docs ?? data.repo)}>{data.name}</a>
+                  <p>{data.description}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
       ))
     }
+    <p class="more"><a href="/projects/">All projects, and how some of them are designed</a></p>
   </section>
 
-  <section class="tint">
-    <div class="wrap others">
-      <h2>Other projects</h2>
-      <ul>
-        {
-          others.map(({ data }) => (
-            <li>
-              <h3><a href={data.docs ?? data.repo}>{data.name}</a></h3>
-              <p>{data.description}</p>
-              <p class="links">
-                <span>{data.kind}</span>
-                <a href={data.repo} aria-label={`${data.name} source`}>Source</a>
-                {data.links.map((link) => <a href={link.url} aria-label={`${data.name}: ${link.label}`}>{link.label}</a>)}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap about" id="about">
-    <h2>About</h2>
-    <div class="prose">
-      <p>
-        I come from Sicily, and I live and work in Bologna. What I enjoy most in this job is system
-        design: deciding where one part ends and the next begins, so that either can be replaced
-        later without touching the other.
-      </p>
-      <p>
-        I also want to be able to explain those decisions to someone else, which is why the projects
-        above list what each one costs.
-      </p>
-      <p>
-        I'm always studying something. At the moment it is mostly AI and agent-based development,
-        which is where skill-be and Park Your Tabs come from. I build these projects in my free time.
-      </p>
+  <section class="tint" id="about">
+    <div class="wrap about">
+      <h2>About</h2>
+      <div class="prose">
+        <p>
+          I come from Sicily, and I live and work in Bologna. For me, system design is mostly deciding
+          where one part ends and the next begins, so that either can be replaced later without
+          touching the other.
+        </p>
+        <p>
+          I also like explaining those decisions. The <a href="/projects/">projects page</a> does that
+          for four of my projects, including what each choice costs.
+        </p>
+        <p>
+          I'm always studying something. At the moment it is mostly AI and agent-based development,
+          which is where skill-be and Park Your Tabs come from. I build these projects in my free time.
+        </p>
+      </div>
     </div>
   </section>
 

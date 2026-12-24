@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sample from '../components/Sample.astro';
+import Scores from '../components/Scores.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const selected = projects.filter(({ data }) => data.study);
+const others = projects.filter(({ data }) => !data.study);
+---
+
+<Base
+  title="Projects | Nadir Gherbi"
+  description="Open source projects by Nadir Gherbi, with the design decision behind four of them and what each one costs."
+>
+  <section class="field hero">
+    <div class="wrap">
+      <h1>Projects</h1>
+      <div class="intro">
+        <p class="lead">
+          Four projects in detail, with the decision that shaped each one and what it costs. The
+          highlighted parts are where the decision shows. The <a href="#others">other projects</a> are
+          listed at the end.
+        </p>
+        <ul class="index" aria-label="Projects in detail">
+          {
+            selected.map(({ id, data }) => (
+              <li>
+                <a href={`#${id}`}>
+                  <strong>{data.name}</strong>
+                  <span>{data.description}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap work">
+    {
+      selected.map(({ id, data }) => (
+        <article id={id}>
+          <div class="study">
+            <h2>{data.name}</h2>
+            <p class="what">{data.description}</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>{data.study!.problem}</dd>
+              <dt><span class="marked">Decision</span></dt>
+              <dd>{data.study!.decision}</dd>
+              <dt>Cost</dt>
+              <dd>{data.study!.cost}</dd>
+            </dl>
+            <p class="links">
+              {data.docs && <a href={data.docs}>Documentation</a>}
+              <a href={data.repo}>Source</a>
+              {data.links.map((link) => <a href={link.url}>{link.label}</a>)}
+            </p>
+          </div>
+          <div class="evidence">
+            {data.study!.samples.map((sample) => <Sample {...sample} />)}
+            {data.study!.scores && <Scores {...data.study!.scores} />}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="tint" id="others">
+    <div class="wrap others">
+      <h2>Other projects</h2>
+      <ul>
+        {
+          others.map(({ data }) => (
+            <li>
+              <h3><a href={data.docs ?? data.repo}>{data.name}</a></h3>
+              <p>{data.description}</p>
+              <p class="links">
+                <span>{data.kind}</span>
+                <a href={data.repo} aria-label={`${data.name} source`}>Source</a>
+                {data.links.map((link) => <a href={link.url} aria-label={`${data.name}: ${link.label}`}>{link.label}</a>)}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

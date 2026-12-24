@@ -1,6 +1,7 @@
 name: mini-fp
 description: Option, Either, Try and Validate for TypeScript, with no dependencies. groucho-fp and skill-be are built on it.
 order: 5
+area: functional
 kind: TypeScript
 repo: https://github.com/ngwes/mini-fp
 docs: https://ngwes.github.io/mini-fp/

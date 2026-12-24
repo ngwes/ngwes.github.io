@@ -1,6 +1,7 @@
 name: skill-be
 description: Tests whether an Agent Skill makes a coding model write better code.
 order: 2
+area: agents
 kind: TypeScript
 repo: https://github.com/ngwes/skill-be
 docs: https://ngwes.github.io/skill-be/

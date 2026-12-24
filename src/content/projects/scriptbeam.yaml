@@ -1,6 +1,7 @@
 name: ScriptBeam
 description: Runs C# scripts inside a .NET application and returns a typed result.
 order: 1
+area: dotnet
 kind: C#
 repo: https://github.com/ngwes/ScriptBeam
 docs: https://ngwes.github.io/ScriptBeam/

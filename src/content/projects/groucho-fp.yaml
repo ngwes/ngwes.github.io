@@ -1,6 +1,7 @@
 name: groucho-fp
 description: Runs a list of typed steps over a shared context, in TypeScript.
 order: 4
+area: functional
 kind: TypeScript
 repo: https://github.com/ngwes/groucho-fp
 docs: https://ngwes.github.io/groucho-fp/

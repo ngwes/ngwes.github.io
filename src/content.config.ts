@@ -9,10 +9,12 @@ const projects = defineCollection({
     description: z.string(),
     order: z.number(),
     kind: z.string(),
+    /** Projects with an area are mentioned on the home page, under that area. */
+    area: z.enum(['dotnet', 'functional', 'agents']).optional(),
     repo: z.url(),
     docs: z.url().optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-    /** Projects with a case study are the selected work; the others go in the list below it. */
+    /** Projects with a study are explained on the projects page; the others go in the list below them. */
     study: z
       .object({
         problem: z.string(),

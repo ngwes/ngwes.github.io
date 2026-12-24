@@ -52,7 +52,7 @@ const person = {
       <div class="wrap">
         <a class="home" href="/">Nadir Gherbi</a>
         <nav aria-label="Main">
-          <a href="/#work">Work</a>
+          <a href="/projects/" aria-current={Astro.url.pathname.startsWith('/projects') ? 'page' : undefined}>Projects</a>
           <a href="/#about">About</a>
           <a href="/#contact">Contact</a>
         </nav>
