@@ -1,6 +1,6 @@
 name: mini-fp
 description: Option, Either, Try and Validate for TypeScript, with no dependencies. groucho-fp and skill-be are built on it.
-order: 5
+order: 4
 area: functional
 kind: TypeScript
 repo: https://github.com/ngwes/mini-fp
@@ -8,3 +8,35 @@ docs: https://ngwes.github.io/mini-fp/
 links:
   - label: Agent skills
     url: https://github.com/ngwes/mini-fp-skills
+study:
+  problem: >-
+    A TypeScript signature doesn't say that a function can throw. And when a validation throws at
+    the first error, people have to fix a form one field at a time.
+  decision: >-
+    Errors are values, with two types for two cases. Either stops at the first error, for steps that
+    need the one before. Validate collects every error, for checks that don't depend on each other.
+  cost: >-
+    You have to choose the type up front, because there is no built-in conversion from Validate to
+    Either. Combining also works only between checks on the same type of value, so a name and an age
+    need an extra step.
+  samples:
+    - label: "Either: each step needs the one before"
+      lang: ts
+      mark: [5]
+      code: |
+        const receipt = findUser(id)
+          .bind((user) => findCard(user))
+          .bind((card) => pay(card));
+
+        // left("no card"), and pay never runs
+    - label: "Validate: the checks are independent"
+      lang: ts
+      mark: [7]
+      code: |
+        const dto = { username: "ab", password: "weakpass" };
+
+        const checked = validateUsername(dto.username)
+          .combine(validatePassword(dto.password))
+          .map(() => dto);
+
+        // invalid(["username: min 3 characters", "password: needs a digit"])

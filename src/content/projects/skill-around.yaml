@@ -1,5 +1,5 @@
 name: skill-around
 description: Skills for coding agents, such as choosing an orchestration pattern or splitting a task into independent lanes.
-order: 10
+order: 11
 kind: Agent skills
 repo: https://github.com/ngwes/skill-around

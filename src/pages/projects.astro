@@ -11,14 +11,14 @@ const others = projects.filter(({ data }) => !data.study);
 
 <Base
   title="Projects | Nadir Gherbi"
-  description="Open source projects by Nadir Gherbi, with the design decision behind four of them and what each one costs."
+  description="Open source projects by Nadir Gherbi, with the design decision behind the main ones and what each one costs."
 >
   <section class="field hero">
     <div class="wrap">
       <h1>Projects</h1>
       <div class="intro">
         <p class="lead">
-          Four projects in detail, with the decision that shaped each one and what it costs. The
+          These are the main ones, with the decision that shaped each and what it costs. The
           highlighted parts are where the decision shows. The <a href="#others">other projects</a> are
           listed at the end.
         </p>
@@ -55,7 +55,7 @@ const others = projects.filter(({ data }) => !data.study);
             </dl>
             <p class="links">
               {data.docs && <a href={data.docs}>Documentation</a>}
-              <a href={data.repo}>Source</a>
+              <a href={data.repo}>{data.repoLabel}</a>
               {data.links.map((link) => <a href={link.url}>{link.label}</a>)}
             </p>
           </div>
@@ -79,7 +79,7 @@ const others = projects.filter(({ data }) => !data.study);
               <p>{data.description}</p>
               <p class="links">
                 <span>{data.kind}</span>
-                <a href={data.repo} aria-label={`${data.name} source`}>Source</a>
+                <a href={data.repo} aria-label={`${data.name}: ${data.repoLabel}`}>{data.repoLabel}</a>
                 {data.links.map((link) => <a href={link.url} aria-label={`${data.name}: ${link.label}`}>{link.label}</a>)}
               </p>
             </li>

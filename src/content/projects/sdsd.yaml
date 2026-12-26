@@ -1,6 +1,6 @@
 name: SDSD
 description: A guide to building software when the requirements are unclear or keep changing, from decision records to scope control.
-order: 8
+order: 9
 kind: Guide
 repo: https://github.com/ngwes/sdsd
 docs: https://ngwes.github.io/sdsd/

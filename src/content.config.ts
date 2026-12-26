@@ -12,6 +12,7 @@ const projects = defineCollection({
     /** Projects with an area are mentioned on the home page, under that area. */
     area: z.enum(['dotnet', 'functional', 'agents']).optional(),
     repo: z.url(),
+    repoLabel: z.string().default('Source'),
     docs: z.url().optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     /** Projects with a study are explained on the projects page; the others go in the list below them. */

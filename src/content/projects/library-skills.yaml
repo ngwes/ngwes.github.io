@@ -1,0 +1,38 @@
+name: Agent skills
+description: Two sets of skills that teach coding agents to use mini-fp and groucho-fp.
+order: 6
+kind: Agent skills
+repo: https://github.com/ngwes/mini-fp-skills
+repoLabel: mini-fp-skills
+links:
+  - label: groucho-fp-skills
+    url: https://github.com/ngwes/groucho-fp-skills
+study:
+  problem: >-
+    A coding model can use a library in a way that reads well and doesn't work. A second model that
+    grades the answer can miss it.
+  decision: >-
+    In both sets, some tests run the code the model wrote, with the skill and without it. If a test
+    never passes with the skill, or a critical one passes less often than without it, the skill
+    can't be released.
+  cost: >-
+    Running these tests takes 120 model calls across the two sets, so I start them by hand and commit
+    the verdict. They have only been run with one model, Claude Sonnet.
+  samples:
+    - label: "Task for mini-fp: parse JSON that may be malformed. result is the function the model wrote."
+      lang: ts
+      mark: [2]
+      code: |
+        test('returns an empty object for malformed JSON', ({ result }) => {
+          assert.deepEqual(result('{"port":'), {});
+        });
+    - label: "Task for groucho-fp: total a cart with a pipeline."
+      lang: ts
+      mark: [4]
+      code: |
+        test(
+          "answers 'error: EMPTY_CART' for a cart with no line",
+          async ({ result }) => {
+            assert.equal(await result([]), 'error: EMPTY_CART');
+          },
+        );
