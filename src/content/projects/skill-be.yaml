@@ -1,6 +1,7 @@
 name: skill-be
-description: Tests whether an Agent Skill makes a coding model write better code.
-order: 2
+description: "Tells you whether an Agent Skill makes a coding model's code better or worse, before you release it."
+order: 3
+glyph: "="
 area: agents
 kind: TypeScript
 repo: https://github.com/ngwes/skill-be

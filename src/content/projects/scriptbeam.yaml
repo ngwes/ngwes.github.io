@@ -1,6 +1,7 @@
 name: ScriptBeam
-description: Runs C# scripts inside a .NET application and returns a typed result.
+description: "Runs C# scripts inside a .NET application, so business rules can change without a redeploy."
 order: 1
+glyph: "#"
 area: dotnet
 kind: C#
 repo: https://github.com/ngwes/ScriptBeam

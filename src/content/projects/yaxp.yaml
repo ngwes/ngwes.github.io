@@ -1,6 +1,7 @@
 name: yaxp
-description: Reads xBRL-JSON financial reports and maps the values into containers you define.
-order: 3
+description: "Reads xBRL-JSON financial reports. When the taxonomy changes, you edit the configuration and your code stays the same."
+order: 4
+glyph: "%"
 area: dotnet
 kind: C#
 repo: https://github.com/ngwes/yaxp

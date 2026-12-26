@@ -1,6 +1,7 @@
 name: groucho-fp
-description: Runs a list of typed steps over a shared context, in TypeScript.
-order: 5
+description: "Runs a list of typed steps in TypeScript, and tells you when one step overwrites another's work."
+order: 6
+glyph: "&"
 area: functional
 kind: TypeScript
 repo: https://github.com/ngwes/groucho-fp

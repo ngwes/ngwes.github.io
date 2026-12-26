@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Threads from '../components/Threads.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const areas = [
@@ -12,7 +13,7 @@ const areas = [
   {
     id: 'functional',
     title: 'Functional TypeScript',
-    text: 'Errors are values, so a function that can fail says so in its type.',
+    text: 'For code where every failure has to be handled on purpose.',
   },
   {
     id: 'agents',
@@ -20,68 +21,118 @@ const areas = [
     text: 'For testing and organising the work you do with coding agents.',
   },
 ];
+const steps = [
+  {
+    title: 'Agree on the scope',
+    text: 'Requirements and assumptions go in writing before the code does. When something changes, I estimate the cost before anyone approves it.',
+    link: { label: 'SDSD, my guide to this part', href: '/projects/#sdsd' },
+  },
+  {
+    title: 'Decide, and state the price',
+    text: 'Every design choice costs something, so I write the cost next to the choice. In ScriptBeam, keeping memory bounded means that even a cached script takes about 6.4 ms.',
+    link: { label: 'The decisions behind each project', href: '/projects/' },
+  },
+  {
+    title: 'Let the tests say no',
+    text: "A failed check stops the release, including mine. That's how skill-be works: an Agent Skill that makes a critical task go worse doesn't ship.",
+    link: { label: 'How skill-be decides', href: '/projects/#skill-be' },
+  },
+  {
+    title: 'Release, then keep going',
+    text: 'Packages go to npm and NuGet with their documentation, and small releases follow. skill-be had 12 in its first two months.',
+    link: { label: 'Release history on GitHub', href: 'https://github.com/ngwes/skill-be/releases' },
+  },
+];
 ---
 
 <Base
-  title="Nadir Gherbi, senior software developer"
-  description="Senior software developer in Bologna, Italy. Open source libraries and tools for other developers, mostly in C# and TypeScript."
+  title="Nadir Gherbi, senior software developer and project lead"
+  description="Senior software developer and project lead in Bologna, Italy. I take software projects from the first decision to the release, mostly in C# and TypeScript."
 >
   <section class="field hero home-hero">
     <div class="wrap">
-      <h1>I build libraries and tools for other developers.</h1>
-      <p class="lead">
-        I'm a senior software developer in Bologna, Italy. My open source work is mostly C# and
-        TypeScript, and the part I care about most is system design.
-      </p>
-      <p class="actions">
-        <a class="button" href="/projects/">See the projects</a>
-        <a class="button plain" href="https://www.linkedin.com/in/nadir-gherbi">LinkedIn</a>
-        <a class="button plain" href="https://github.com/ngwes">GitHub</a>
-      </p>
+      <div class="pitch">
+        <h1>I lead software projects from the first decision to the release.</h1>
+        <p class="lead">
+          I'm a senior software developer in Bologna, Italy, working mostly in C# and TypeScript. I
+          design the system, write down why it's built that way, and stay with it until it ships.
+        </p>
+        <p class="actions">
+          <a class="button" href="https://www.linkedin.com/in/nadir-gherbi">Message me on LinkedIn</a>
+          <a class="button plain" href="/projects/">See the projects</a>
+        </p>
+      </div>
+      <Threads />
     </div>
   </section>
 
-  <section class="wrap areas">
-    <h2>What I work on</h2>
-    {
-      areas.map((area) => (
-        <div class="area">
-          <div>
-            <h3>{area.title}</h3>
-            <p>{area.text}</p>
-          </div>
-          <ul>
-            {projects
-              .filter(({ data }) => data.area === area.id)
-              .map(({ id, data }) => (
-                <li>
-                  <a href={data.study ? `/projects/#${id}` : (data.docs ?? data.repo)}>{data.name}</a>
-                  <p>{data.description}</p>
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))
-    }
-    <p class="more"><a href="/projects/">All projects, and how some of them are designed</a></p>
+  <section class="wrap method">
+    <div class="head">
+      <h2>How I run a project</h2>
+      <p>
+        These are the habits I hold on to when requirements move and time is short. Each one links to
+        work you can check.
+      </p>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((step, i) => (
+          <li>
+            <span class="key" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <p><a href={step.link.href}>{step.link.label}</a></p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
-  <section class="tint" id="about">
+  <section class="tint">
+    <div class="wrap areas">
+      <h2>What I've built</h2>
+      {
+        areas.map((area) => (
+          <div class="area">
+            <div>
+              <h3>{area.title}</h3>
+              <p>{area.text}</p>
+            </div>
+            <ul>
+              {projects
+                .filter(({ data }) => data.area === area.id)
+                .map(({ id, data }) => (
+                  <li>
+                    <a href={data.study ? `/projects/#${id}` : (data.docs ?? data.repo)}>{data.name}</a>
+                    <p>{data.description}</p>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="more"><a href="/projects/">All projects, with the decisions behind them</a></p>
+    </div>
+  </section>
+
+  <section id="about">
     <div class="wrap about">
       <h2>About</h2>
       <div class="prose">
         <p>
-          I come from Sicily, and I live and work in Bologna. For me, system design is mostly deciding
-          where one part ends and the next begins, so that either can be replaced later without
-          touching the other.
+          I come from Sicily, and I live and work in Bologna. The part of the job I like most is
+          system design: deciding where one part ends and the next begins, so that either can be
+          replaced later without touching the other.
         </p>
         <p>
-          I also like explaining those decisions. The <a href="/projects/">projects page</a> does that
-          for the main projects, including what each choice costs.
+          I want to be able to explain a choice to the people who have to live with it, including the
+          ones who don't write code. <a href="https://ngwes.github.io/sdsd/">SDSD</a> has a whole
+          chapter on talking to them.
         </p>
         <p>
           I'm always studying something. At the moment it is mostly AI and agent-based development,
-          which is where skill-be and Park Your Tabs come from. I build these projects in my free time.
+          which is where skill-be and Park Your Tabs come from. I design, write and maintain all these
+          projects myself, in my free time.
         </p>
       </div>
     </div>
@@ -89,11 +140,12 @@ const areas = [
 
   <section class="field contact" id="contact">
     <div class="wrap">
-      <h2>Contact</h2>
+      <h2>Need someone to lead a project?</h2>
       <div class="prose">
         <p>
-          For work, write to me on LinkedIn. If you have a question about one of the projects, ask it
-          on GitHub, where other people can find the answer.
+          Write to me on LinkedIn and tell me what you're building and what's still unclear about it.
+          Questions about my open source projects are better on GitHub, where other people can find the
+          answer.
         </p>
         <p class="actions">
           <a class="button" href="https://www.linkedin.com/in/nadir-gherbi">Message me on LinkedIn</a>

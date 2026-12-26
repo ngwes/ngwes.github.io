@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import { loop, thread } from '../belt';
+
+const [width, height] = [480, 660];
+/** The keys on the board, each with the centre of its name, placed where no thread passes. */
+const at = {
+  sdsd: { x: 400, y: 120, name: [400, 167] },
+  yaxp: { x: 240, y: 94, name: [250, 17] },
+  scriptbeam: { x: 80, y: 120, name: [62, 39] },
+  'groucho-fp': { x: 240, y: 282, name: [232, 340] },
+  'mini-fp': { x: 400, y: 308, name: [335, 319] },
+  'park-your-tabs': { x: 400, y: 500, name: [400, 577] },
+  'library-skills': { x: 240, y: 474, name: [240, 423] },
+  'skill-be': { x: 80, y: 500, name: [98, 577] },
+};
+type Id = keyof typeof at;
+const turn = (id: Id, r: number, cw: boolean) => ({ ...at[id], r, cw });
+
+/** Passes every key, then leaves at x = 40 to reach the steps in the next section. */
+const red = thread([
+  { x: 1400, y: 40, r: 0 },
+  turn('sdsd', 40, false),
+  turn('yaxp', 40, true),
+  turn('scriptbeam', 40, false),
+  turn('groucho-fp', 40, false),
+  turn('mini-fp', 40, true),
+  turn('park-your-tabs', 40, false),
+  turn('library-skills', 40, true),
+  turn('skill-be', 40, false),
+  { x: 40, y: height, r: 0 },
+]);
+const strands = [48, 55, 62];
+const dotnet = strands.map((r) => loop([turn('scriptbeam', r, true), turn('yaxp', r, true)]));
+const typescript = strands.map((r) => loop([turn('groucho-fp', r, true), turn('mini-fp', r, true), turn('skill-be', r, true)]));
+const agents = strands.map((r) => loop([turn('skill-be', r, true), turn('library-skills', r, false), turn('park-your-tabs', r, true)]));
+
+const projects = await getCollection('projects');
+const keys = (Object.keys(at) as Id[]).map((id) => ({ id, at: at[id], ...projects.find((project) => project.id === id)!.data }));
+---
+
+<div class="threads">
+  <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    <g class="strand ink">{dotnet.map((d) => <path d={d} pathLength="1" />)}</g>
+    <g class="strand pale">{typescript.map((d) => <path d={d} pathLength="1" />)}</g>
+    <g class="strand yellow">{agents.map((d) => <path d={d} pathLength="1" />)}</g>
+    <path class="red" d={red} pathLength="1" />
+  </svg>
+  <ul aria-label="Main projects">
+    {
+      keys.map((key) => (
+        <li style={`--x:${key.at.x};--y:${key.at.y};--name-x:${key.at.name[0] - key.at.x};--name-y:${key.at.name[1] - key.at.y}`}>
+          <a href={key.study ? `/projects/#${key.id}` : (key.docs ?? key.repo)}>
+            <span class="key" aria-hidden="true">{key.glyph}</span>
+            <span class="name">{key.name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

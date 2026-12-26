@@ -1,6 +1,7 @@
 name: Agent skills
 description: Two sets of skills that teach coding agents to use mini-fp and groucho-fp.
-order: 6
+order: 7
+glyph: "“"
 kind: Agent skills
 repo: https://github.com/ngwes/mini-fp-skills
 repoLabel: mini-fp-skills

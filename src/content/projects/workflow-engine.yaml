@@ -1,5 +1,5 @@
 name: Workflow.Engine
 description: Compiles C# workflow steps at runtime and runs them in the order set by a JSON file. Errors come back as values.
-order: 7
+order: 8
 kind: C#
 repo: https://github.com/ngwes/workflow-engine

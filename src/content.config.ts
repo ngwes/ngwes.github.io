@@ -9,6 +9,8 @@ const projects = defineCollection({
     description: z.string(),
     order: z.number(),
     kind: z.string(),
+    /** The typewriter symbol on the key of a main project. */
+    glyph: z.string().optional(),
     /** Projects with an area are mentioned on the home page, under that area. */
     area: z.enum(['dotnet', 'functional', 'agents']).optional(),
     repo: z.url(),

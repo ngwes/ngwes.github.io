@@ -1,6 +1,31 @@
 name: SDSD
-description: A guide to building software when the requirements are unclear or keep changing, from decision records to scope control.
-order: 9
+description: "A guide to leading software projects when the requirements are unclear or keep changing."
+order: 2
+glyph: "§"
 kind: Guide
 repo: https://github.com/ngwes/sdsd
 docs: https://ngwes.github.io/sdsd/
+study:
+  problem: >-
+    Requirements arrive incomplete and keep moving. Each change looks small when it's asked for, and
+    its real cost turns up after everyone has agreed to it.
+  decision: >-
+    A change goes through a written request. The tech lead estimates effort, risks and what will slip
+    because of it, then the product owner and the tech lead decide together. The options always
+    include a minimum version.
+  cost: >-
+    Every change waits for an estimate, including the ones that sound trivial. The guide
+    says there is "no such thing as a small change."
+  samples:
+    - label: Change request template, shortened
+      lang: md
+      mark: [7, 8]
+      code: |
+        ## Impact analysis (filled by tech lead)
+
+        **Estimated effort:** [hours / story points]
+        **Database: schema migration required?** [Yes/No]
+        **API: breaking changes?** [Yes/No]
+
+        **Features that may slip** (if this CR enters):
+        - [Feature A]: from sprint [N] to sprint [N+1]

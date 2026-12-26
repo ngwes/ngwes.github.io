@@ -18,8 +18,8 @@ const others = projects.filter(({ data }) => !data.study);
       <h1>Projects</h1>
       <div class="intro">
         <p class="lead">
-          These are the main ones, with the decision that shaped each and what it costs. The
-          highlighted parts are where the decision shows. The <a href="#others">other projects</a> are
+          I took each of these from the first idea to the release. For the main ones I explain the
+          decision that shaped them and what it costs, highlighted where it shows. The <a href="#others">other projects</a> are
           listed at the end.
         </p>
         <ul class="index" aria-label="Projects in detail">
@@ -43,7 +43,7 @@ const others = projects.filter(({ data }) => !data.study);
       selected.map(({ id, data }) => (
         <article id={id}>
           <div class="study">
-            <h2>{data.name}</h2>
+            <h2>{data.glyph && <span class="key" aria-hidden="true">{data.glyph}</span>}{data.name}</h2>
             <p class="what">{data.description}</p>
             <dl>
               <dt>Problem</dt>
