@@ -8,7 +8,8 @@ const at = {
   sdsd: { x: 400, y: 120, name: [400, 167] },
   yaxp: { x: 240, y: 94, name: [250, 17] },
   scriptbeam: { x: 80, y: 120, name: [62, 39] },
-  'groucho-fp': { x: 240, y: 282, name: [232, 340] },
+  megapowers: { x: 80, y: 308, name: [114, 222] },
+  'groucho-fp': { x: 240, y: 282, name: [240, 350] },
   'mini-fp': { x: 400, y: 308, name: [335, 319] },
   'park-your-tabs': { x: 400, y: 500, name: [400, 577] },
   'library-skills': { x: 240, y: 474, name: [240, 423] },
@@ -23,6 +24,7 @@ const red = thread([
   turn('sdsd', 40, false),
   turn('yaxp', 40, true),
   turn('scriptbeam', 40, false),
+  turn('megapowers', 40, false),
   turn('groucho-fp', 40, false),
   turn('mini-fp', 40, true),
   turn('park-your-tabs', 40, false),
@@ -33,7 +35,7 @@ const red = thread([
 const strands = [48, 55, 62];
 const dotnet = strands.map((r) => loop([turn('scriptbeam', r, true), turn('yaxp', r, true)]));
 const typescript = strands.map((r) => loop([turn('groucho-fp', r, true), turn('mini-fp', r, true), turn('skill-be', r, true)]));
-const agents = strands.map((r) => loop([turn('skill-be', r, true), turn('library-skills', r, false), turn('park-your-tabs', r, true)]));
+const agents = strands.map((r) => loop([turn('megapowers', r, true), turn('library-skills', r, false), turn('park-your-tabs', r, true), turn('skill-be', r, true)]));
 
 const projects = await getCollection('projects');
 const keys = (Object.keys(at) as Id[]).map((id) => ({ id, at: at[id], ...projects.find((project) => project.id === id)!.data }));

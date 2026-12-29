@@ -1,0 +1,39 @@
+name: megapowers
+description: "A shared process for teams that work with coding agents. People set the direction and agents write the code."
+order: 3
+glyph: "^"
+area: agents
+kind: Agent skills
+repo: https://github.com/ngwes/megapowers
+links:
+  - label: superpowers, where it started
+    url: https://github.com/obra/superpowers
+study:
+  problem: >-
+    I lead a team, and a team needs one common way to work with coding agents. Without it, each
+    agent makes technical choices in a chat that only one developer sees. The others find them while
+    reviewing the code, when changing them is expensive.
+  decision: >-
+    A person gives the direction, never the agent. I wanted the decisions in the developer's hands,
+    so the process forces them to be made there, explicitly. The agent can't start a phase by itself,
+    and it has to stop and ask when something isn't agreed. Unless a change is trivial, its design is
+    approved in a pull request of its own before the code exists. I started from superpowers by Jesse
+    Vincent, which works well for one developer, and rebuilt the process for whoever leads a team.
+  cost: >-
+    It's slower, because the code waits for an approval and the agent asks more questions.
+  samples:
+    - label: Working rules to copy into a team's repository, shortened
+      lang: md
+      mark: [3, 4, 5, 6, 7]
+      code: |
+        # Working rules
+
+        - **The developer starts each phase:** design, plan, execution.
+          When a phase is finished, stop.
+        - **The developer makes the decisions.** If something is
+          ambiguous or not agreed, ask: give the options and your
+          preference, then wait.
+        - **Change only the code the agreed task needs.** Report the
+          rest without touching it.
+        - **If the acceptance criteria are missing, ask for them**
+          before you write the design.

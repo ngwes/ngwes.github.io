@@ -1,6 +1,6 @@
 name: yaxp
 description: "Reads xBRL-JSON financial reports. When the taxonomy changes, you edit the configuration and your code stays the same."
-order: 4
+order: 5
 glyph: "%"
 area: dotnet
 kind: C#

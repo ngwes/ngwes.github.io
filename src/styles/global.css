@@ -148,6 +148,8 @@ ul { padding: 0; list-style: none; }
 .area h3 { font-size: 1.375rem; letter-spacing: -0.015em; }
 .area div p { max-width: 34ch; margin-top: 0.25rem; }
 .area ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+/* With an odd number of projects, the first one takes the whole row. */
+.area li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .area li a { font-size: 1.1875rem; font-weight: 680; letter-spacing: -0.01em; }
 .area li p { margin-top: 0.25rem; }
 .more { margin-top: 2.75rem; color: var(--ink); font-size: 1.125rem; font-weight: 620; }

@@ -1,6 +1,6 @@
 name: groucho-fp
 description: "Runs a list of typed steps in TypeScript, and tells you when one step overwrites another's work."
-order: 6
+order: 7
 glyph: "&"
 area: functional
 kind: TypeScript

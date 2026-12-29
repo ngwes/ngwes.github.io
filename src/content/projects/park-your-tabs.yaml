@@ -1,6 +1,6 @@
 name: Park Your Tabs
 description: "A Windows plugin for Herdr, a terminal multiplexer for coding agents. It archives a tab and brings it back later with its sessions resumed."
-order: 10
+order: 11
 glyph: "P"
 area: agents
 kind: JavaScript
