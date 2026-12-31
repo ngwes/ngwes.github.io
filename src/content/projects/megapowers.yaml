@@ -1,39 +1,44 @@
 name: megapowers
-description: "A shared process for teams that work with coding agents. People set the direction and agents write the code."
+description: "A development process for teams that work with coding agents. People set the direction and agents write the code."
 order: 3
 glyph: "^"
 area: agents
 kind: Agent skills
 repo: https://github.com/ngwes/megapowers
 links:
+  - label: What is tested
+    url: https://github.com/ngwes/megapowers#what-is-tested
   - label: superpowers, where it started
     url: https://github.com/obra/superpowers
 study:
   problem: >-
-    I lead a team, and a team needs one common way to work with coding agents. Without it, each
-    agent makes technical choices in a chat that only one developer sees. The others find them while
-    reviewing the code, when changing them is expensive.
+    I lead a team, and a team needs a common structure for working with coding agents. Without it,
+    each agent makes technical choices in a chat that only one developer sees. The others find them
+    while reviewing the code, when changing them is expensive.
   decision: >-
     A person gives the direction, never the agent. I wanted the decisions in the developer's hands,
-    so the process forces them to be made there, explicitly. The agent can't start a phase by itself,
-    and it has to stop and ask when something isn't agreed. Unless a change is trivial, its design is
-    approved in a pull request of its own before the code exists. I started from superpowers by Jesse
-    Vincent, which works well for one developer, and rebuilt the process for whoever leads a team.
+    so the process forces them to be made there, explicitly. The developer decides when to
+    use it and when each phase starts, and the agent has to stop and ask when something isn't agreed.
+    Whoever works in another way keeps one rule: unless a change is trivial, its design goes in a
+    pull request of its own, before the code. I started from superpowers by Jesse Vincent, which works
+    well for one developer, and rebuilt the process for whoever leads a team.
   cost: >-
-    It's slower, because the code waits for an approval and the agent asks more questions.
+    It's slower, because the code waits for the design and the agent asks more questions.
   samples:
-    - label: Working rules to copy into a team's repository, shortened
+    - label: Rules to copy into a team's repository, shortened
       lang: md
-      mark: [3, 4, 5, 6, 7]
+      mark: [3, 11, 12, 13]
       code: |
         # Working rules
 
-        - **The developer starts each phase:** design, plan, execution.
-          When a phase is finished, stop.
-        - **The developer makes the decisions.** If something is
-          ambiguous or not agreed, ask: give the options and your
-          preference, then wait.
-        - **Change only the code the agreed task needs.** Report the
-          rest without touching it.
-        - **If the acceptance criteria are missing, ask for them**
-          before you write the design.
+        The developer's word comes before everything, these rules included.
+
+        ## How work reaches `main`
+
+        1. **The first PR contains only the design**, unless the change
+           is trivial.
+        2. **The code goes in the next PRs, stacked on the design.**
+           Each PR is small enough to read.
+        3. **The developer says when to go on from the design to the code.**
+        5. **The developer merges the whole stack together**, when every
+           PR is approved. Never merge on your own.
